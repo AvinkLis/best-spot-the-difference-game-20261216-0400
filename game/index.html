@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Dusk — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1>Twin&nbsp;Dusk</h1>
+      <p id="scene-name">Harbor Dawn</p>
+    </div>
+    <div id="remaining-wrap" aria-live="polite">
+      <span id="remaining-count">5</span>
+      <span id="remaining-label">differences<br>remaining</span>
+    </div>
+    <div id="meters">
+      <div class="meter"><span class="meter-label">Score</span><strong id="score">0</strong></div>
+      <div class="meter"><span class="meter-label">Combo</span><strong id="combo">×1</strong></div>
+      <div class="meter"><span class="meter-label">Time</span><strong id="clock">2:30</strong></div>
+    </div>
+    <nav id="tools">
+      <button id="btn-hint" type="button">Hint <span id="hints-left">3</span></button>
+      <button id="btn-lens" type="button" aria-pressed="false">Lens</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound</button>
+      <button id="btn-pause" type="button">Pause</button>
+    </nav>
+  </header>
+
+  <div id="timebar"><div id="timebar-fill"></div></div>
+  <p id="tagline">First light over the fishing fleet</p>
+
+  <section id="panels">
+    <figure class="panel">
+      <canvas id="panel-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel">
+      <canvas id="panel-right" width="560" height="420"></canvas>
+      <figcaption>The twin</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Scene complete</h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button">Next scene</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <div id="dots" aria-label="Differences found"></div>
+    <nav id="scene-tabs" aria-label="Scenes"></nav>
+    <p id="keys">Click either picture · <kbd>←↑↓→</kbd> aim · <kbd>Enter</kbd> mark ·
+      <kbd>H</kbd> hint · <kbd>M</kbd> lens · <kbd>P</kbd> pause · wrong guess −5s</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
